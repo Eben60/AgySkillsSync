@@ -59,78 +59,80 @@ Extracts `document.documentElement.outerHTML`.
 
 ## Available Scripts & Usage
 
+Resolve `<skill_dir>` to the directory containing this `SKILL.md`.
+
 ### 1. Gemini Chat Archiver
 
-[scrape_gemini_chat.py](file:///Users/elk/.gemini/config/skills/chrome-scraping/scripts/scrape_gemini_chat.py):
+[scrape_gemini_chat.py](./scripts/scrape_gemini_chat.py):
 
 ```bash
 # Print clean Markdown of active Gemini tab to stdout
-python3 ~/.gemini/config/skills/chrome-scraping/scripts/scrape_gemini_chat.py
+python3 <skill_dir>/scripts/scrape_gemini_chat.py
 
 # Auto-scroll and save all turns to a file (default behavior)
-python3 ~/.gemini/config/skills/chrome-scraping/scripts/scrape_gemini_chat.py -o ./tmp/chat.md
+python3 <skill_dir>/scripts/scrape_gemini_chat.py -o ./tmp/chat.md
 
 # Specify custom document title
-python3 ~/.gemini/config/skills/chrome-scraping/scripts/scrape_gemini_chat.py -o ./tmp/chat.md --title "CFD Discussion"
+python3 <skill_dir>/scripts/scrape_gemini_chat.py -o ./tmp/chat.md --title "CFD Discussion"
 
 # Disable auto-scrolling (capture only currently mounted turns)
-python3 ~/.gemini/config/skills/chrome-scraping/scripts/scrape_gemini_chat.py --no-scroll -o ./tmp/chat.md
+python3 <skill_dir>/scripts/scrape_gemini_chat.py --no-scroll -o ./tmp/chat.md
 
 # Adjust settling time (seconds) between scroll steps for slower network connections
-python3 ~/.gemini/config/skills/chrome-scraping/scripts/scrape_gemini_chat.py --settle 1.2 -o ./tmp/chat.md
+python3 <skill_dir>/scripts/scrape_gemini_chat.py --settle 1.2 -o ./tmp/chat.md
 
 # Override local directory for downloaded images (default: <output_dir>/images)
-python3 ~/.gemini/config/skills/chrome-scraping/scripts/scrape_gemini_chat.py -o ./tmp/chat.md --images-dir ./tmp/assets
+python3 <skill_dir>/scripts/scrape_gemini_chat.py -o ./tmp/chat.md --images-dir ./tmp/assets
 
 # Keep remote image URLs without downloading locally
-python3 ~/.gemini/config/skills/chrome-scraping/scripts/scrape_gemini_chat.py -o ./tmp/chat.md --no-download-images
+python3 <skill_dir>/scripts/scrape_gemini_chat.py -o ./tmp/chat.md --no-download-images
 ```
 
 ---
 
 ### 2. Standalone Shell Scripts (Zero Mandatory Arguments)
 
-- **Extract Plain Text**: [scrape_active_text.sh](file:///Users/elk/.gemini/config/skills/chrome-scraping/scripts/scrape_active_text.sh)
+- **Extract Plain Text**: [scrape_active_text.sh](./scripts/scrape_active_text.sh)
   ```bash
   # Print active tab text to stdout
-  zsh ~/.gemini/config/skills/chrome-scraping/scripts/scrape_active_text.sh
+  zsh <skill_dir>/scripts/scrape_active_text.sh
 
   # Save active tab text directly to a file
-  zsh ~/.gemini/config/skills/chrome-scraping/scripts/scrape_active_text.sh ./tmp/scraped_page.txt
+  zsh <skill_dir>/scripts/scrape_active_text.sh ./tmp/scraped_page.txt
   ```
 
-- **Extract Full HTML**: [scrape_active_html.sh](file:///Users/elk/.gemini/config/skills/chrome-scraping/scripts/scrape_active_html.sh)
+- **Extract Full HTML**: [scrape_active_html.sh](./scripts/scrape_active_html.sh)
   ```bash
   # Print active tab HTML to stdout
-  zsh ~/.gemini/config/skills/chrome-scraping/scripts/scrape_active_html.sh
+  zsh <skill_dir>/scripts/scrape_active_html.sh
 
   # Save active tab HTML directly to a file
-  zsh ~/.gemini/config/skills/chrome-scraping/scripts/scrape_active_html.sh ./tmp/scraped_page.html
+  zsh <skill_dir>/scripts/scrape_active_html.sh ./tmp/scraped_page.html
   ```
 
 ---
 
 ### 3. Generic Python CLI Utility (CSS Selectors & Custom JS)
 
-For targeted DOM extraction, use [scrape_chrome.py](file:///Users/elk/.gemini/config/skills/chrome-scraping/scripts/scrape_chrome.py):
+For targeted DOM extraction, use [scrape_chrome.py](./scripts/scrape_chrome.py):
 
 ```bash
 # Extract plain text from active tab
-python3 ~/.gemini/config/skills/chrome-scraping/scripts/scrape_chrome.py -o ./tmp/active_tab.txt
+python3 <skill_dir>/scripts/scrape_chrome.py -o ./tmp/active_tab.txt
 
 # Extract from a specific CSS selector
-python3 ~/.gemini/config/skills/chrome-scraping/scripts/scrape_chrome.py --selector "article.markdown-body"
+python3 <skill_dir>/scripts/scrape_chrome.py --selector "article.markdown-body"
 
 # Evaluate custom JavaScript in active tab
-python3 ~/.gemini/config/skills/chrome-scraping/scripts/scrape_chrome.py --eval "document.title"
+python3 <skill_dir>/scripts/scrape_chrome.py --eval "document.title"
 ```
 
 ---
 
 ## Reference Materials & Troubleshooting
 
-- [scrape_gemini_chat.py](file:///Users/elk/.gemini/config/skills/chrome-scraping/scripts/scrape_gemini_chat.py) — Auto-scrolling, virtualization-aware Gemini chat archiver to Markdown.
-- [scrape_active_text.sh](file:///Users/elk/.gemini/config/skills/chrome-scraping/scripts/scrape_active_text.sh) — Shell script extracting `document.body.innerText` from the active Chrome tab.
-- [scrape_active_html.sh](file:///Users/elk/.gemini/config/skills/chrome-scraping/scripts/scrape_active_html.sh) — Shell script extracting `document.documentElement.outerHTML` from the active Chrome tab.
-- [scrape_chrome.py](file:///Users/elk/.gemini/config/skills/chrome-scraping/scripts/scrape_chrome.py) — Python CLI utility for active tab extraction (`text`/`html`), CSS selector filtering, and custom JS evaluation.
-- [troubleshooting.md](file:///Users/elk/.gemini/config/skills/chrome-scraping/references/troubleshooting.md) — One-time setup (`View > Developer > Allow JavaScript from Apple Events`), macOS Automation permissions, sandbox notes, and clipboard (`pbpaste`) fallback.
+- [scrape_gemini_chat.py](./scripts/scrape_gemini_chat.py) — Auto-scrolling, virtualization-aware Gemini chat archiver to Markdown.
+- [scrape_active_text.sh](./scripts/scrape_active_text.sh) — Shell script extracting `document.body.innerText` from the active Chrome tab.
+- [scrape_active_html.sh](./scripts/scrape_active_html.sh) — Shell script extracting `document.documentElement.outerHTML` from the active Chrome tab.
+- [scrape_chrome.py](./scripts/scrape_chrome.py) — Python CLI utility for active tab extraction (`text`/`html`), CSS selector filtering, and custom JS evaluation.
+- [troubleshooting.md](./references/troubleshooting.md) — One-time setup (`View > Developer > Allow JavaScript from Apple Events`), macOS Automation permissions, sandbox notes, and clipboard (`pbpaste`) fallback.

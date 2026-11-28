@@ -55,8 +55,6 @@
 
 ## Filesystem & Git Hygiene and Safety
 
-- **Temporary Files & Workspace Hygiene**: Never write temporary files (including shell redirects) to `/tmp` or any path outside the active workspace and the conversation scratch directory, as they trigger permission prompts. Keep the workspace clean: prefer the conversation scratch directory (`<appDataDir>/brain/<conversation-id>/scratch/`), or use `./tmp/` in the current workspace (create it if needed) when workspace-local files are required.
-
-- **Safe File Deletion**: **Never** use the `rm` command. Use the `trash` command instead to safely move files to the trash. If `trash` fails (e.g., due to sandbox restrictions on a new volume), request approval to run `trash` outside the sandbox (`BypassSandbox: true`), or stop and report to the user — **never** fall back to `rm`.
+- **Temporary Files & Workspace Hygiene**: Never write temporary files (including shell redirects) to `/tmp`, `%TEMP%`, or any path outside the active workspace and the conversation scratch directory, as they trigger permission prompts. Keep the workspace clean: prefer the conversation scratch directory (`<appDataDir>/brain/<conversation-id>/scratch/`), or use `./tmp/` in the current workspace (create it if needed) when workspace-local files are required.
 
 - **Git Operations**: **Never** stage, unstage, commit, or push changes unless explicitly asked.

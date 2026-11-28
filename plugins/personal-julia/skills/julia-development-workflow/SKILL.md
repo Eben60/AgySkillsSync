@@ -7,7 +7,7 @@ description: Development workflow guidelines covering package management permiss
 
 ## General Rules
 
-- **UNIX Tools Strongly Discouraged**: Do not use raw UNIX shell commands (e.g., `grep`, `find`, `cat`, `sed`, `awk`, or `git`). Use Kaimon or GitKraken MCP tools, or the native `read_file` tool instead. Exceptions are allowed for some `git` operations, as specified below. Otherwise, when a UNIX tool is difficult to avoid, pause and discuss with the user.
+- **Raw Shell Utilities Strongly Discouraged**: Do not spawn raw shell commands for file reading, searching, or Git (Unix: `grep`, `rg`, `find`, `cat`, `sed`, `awk`; Windows PowerShell/CMD: `Select-String`, `findstr`, `Get-ChildItem`, `Get-Content`; or `git`). Use Kaimon or GitKraken MCP tools, or the native `read_file` tool instead. Exceptions are allowed for some `git` operations, as specified below. Otherwise, when a raw shell utility is difficult to avoid, pause and discuss with the user.
 - Always ask permission before adding new packages to any project.
 - **Never guess entity names**: Never guess or assume function, struct, macro, or variable names. If an entity name is unknown, discover it semantically via Kaimon (`search_code`), module exports (`list_names`), or runtime reflection (see [Code Discovery and Introspection](references/code-discovery-and-introspection.md)) rather than writing speculative code.
 - Before running any tests, read the `julia-testing-guidelines` skill **in full**.
@@ -51,21 +51,21 @@ Before running code, querying symbols, or reading project/dependency files via K
 2. For each connected session key, call `Kaimon/investigate_environment(session="<8-char-key>")` (read-only) and compare its returned `Path` (active Julia project directory) and `pwd` against the chat's **Active Workspace** (or target repository path).
 3. **Require a workspace match**:
    - **Match found**: Pass that specific `session` / `ses` key explicitly on all subsequent Kaimon tool calls (required whenever ≥2 sessions are connected).
-   - **`pwd` matches, but `Path` is a global environment (e.g., `~/.julia/environments/v1.13`)**: If developing a package, note or ask whether the workspace's `Project.toml` should be activated.
+   - **`pwd` matches, but `Path` is a global environment (e.g., `<julia_depot>/environments/v1.13`)**: If developing a package, note or ask whether the workspace's `Project.toml` should be activated.
    - **No session matches `Path` or `pwd`** (or no active workspace is set and no session matches the target project): Treat Kaimon as **not running for this workspace**—**never** silently use a session belonging to another workspace. Pause and request the user to start Julia in the target workspace and run `KaimonGate.serve()`.
 
 #### Discovering Kaimon Tools and Usage
 To learn about Kaimon's capabilities or understand how to use specific tools:
 - **Usage Instructions:** Call `usage_instructions` via Kaimon MCP (`ServerName: "Kaimon"`, `ToolName: "usage_instructions"`) to retrieve comprehensive usage guidance.
-- **Tool Help & Schemas:** Call `tool_help` or inspect the tool schema files under `~/.gemini/antigravity-ide/mcp/Kaimon/<tool_name>.json` to check required parameters, flag types, and syntax rules before invoking unfamiliar tools.
+- **Tool Help & Schemas:** Call `tool_help` or inspect the tool schema files under `<appDataDir>/mcp/Kaimon/<tool_name>.json` to check required parameters, flag types, and syntax rules before invoking unfamiliar tools.
 
-#### Replacing UNIX Tools & Semantic Search
+#### Replacing Raw Shell Utilities & Semantic Search
 
-As per the General Rules, strongly avoid spawning shell processes for typical UNIX file utilities (e.g., `grep`, `find`, `cat`). Instead, prefer Kaimon's semantic search and code navigation tools:
-- **Replacing `grep` / `rg` / `find`**: Use Kaimon's **`grep_code`** as a direct, safer alternative for raw regex text search.
+As per the General Rules, strongly avoid spawning shell processes for file search or reading utilities. Instead, prefer Kaimon's semantic search and code navigation tools:
+- **Use Kaimon's **`grep_code`** as a direct, safer alternative for raw regex text search.
 - **Semantic Code Discovery (No Guessing)**: Never guess entity names (per General Rules). Use **`search_code`** for natural language/conceptual discovery of behaviors, functions, or types whose exact names are unknown.
 - **Symbol Navigation & Verification**: Use **`search_methods`**, **`type_info`**, **`goto_definition`**, **`workspace_symbols`**, and **`document_symbols`** to inspect and verify known struct or method definitions directly via the Julia AST.
-- **Replacing `cat` / `head` / `tail` / `sed`**: Never use shell utilities to read files or dump code context. Use **`goto_definition`** to pinpoint line numbers without scrolling, **`type_info`** / **`ex`** to inspect struct layouts and docstrings, or use the native **`read_file`** tool to safely paginate file contents.
+- **Replacing `cat` / `head` / `tail` / `sed` / `Get-Content`**: Never use shell utilities to read files or dump code context. Use **`goto_definition`** to pinpoint line numbers without scrolling, **`type_info`** / **`ex`** to inspect struct layouts and docstrings, or use the native **`read_file`** tool to safely paginate file contents.
 - **Large Repositories (`qdrant_*`)**: Use `qdrant_index_project` / `qdrant_sync_index` for fast vector-backed semantic code searches.
 - **Code Introspection, AST Analysis & Cross-Package Discovery**: Follow [Code Discovery and Introspection](references/code-discovery-and-introspection.md) for runtime introspection (resolving concrete dispatch via `@which`, extracting method source via `CodeTracking.@code_string`, or inspecting `@macroexpand` / `@code_lowered` / `@code_typed`), structural AST analysis via `JuliaSyntax.jl` (`@usingany JuliaSyntax` for multiline syntactic searches and convention checks where regex `grep_code` is brittle), and the 2-Tier workflow when exploring upstream packages: Tier 1 (in-memory reflection, AST analysis, `@code_string`, and direct `read_file` on paths resolved via `pathof` / `pkgdir` / `functionloc`) and Tier 2 (Qdrant semantic search when symbol names are unknown).
 

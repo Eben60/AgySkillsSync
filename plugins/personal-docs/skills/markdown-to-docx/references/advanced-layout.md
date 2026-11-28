@@ -97,9 +97,9 @@ Recommended maximum heights:
 Rebuild `resources/portrait-a4.docx` and `resources/landscape-a4.docx` after upgrading Pandoc (or with a different code font size):
 
 ```bash
-python3 ~/.gemini/config/skills/markdown-to-docx/scripts/build_templates.py
+python3 <skill_dir>/scripts/build_templates.py
 # Or customize code font size:
-python3 ~/.gemini/config/skills/markdown-to-docx/scripts/build_templates.py --code-pt 9.5
+python3 <skill_dir>/scripts/build_templates.py --code-pt 9.5
 ```
 
 For project-specific corporate styles, headers, footers, or "Page X of Y" numbering, copy one of the bundled templates into the project, customize it in Microsoft Word or LibreOffice, and pass `--reference-doc path/to/custom.docx`.

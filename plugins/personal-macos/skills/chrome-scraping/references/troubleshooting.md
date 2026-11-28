@@ -78,5 +78,5 @@ If AppleScript or Chrome permissions cannot be enabled immediately:
 2. Select all content (`⌘A`) and copy (`⌘C`).
 3. Read the clipboard directly in the terminal:
    ```bash
-   pbpaste > /tmp/clipboard_dump.txt
+   pbpaste > ./tmp/clipboard_dump.txt
    ```

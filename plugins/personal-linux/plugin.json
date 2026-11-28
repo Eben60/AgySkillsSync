@@ -1,0 +1,5 @@
+{
+  "name": "personal-linux",
+  "displayName": "Personal Linux",
+  "description": "Linux and WSL-specific rules (safe file deletion via gio trash / trash-put) and customizations."
+}

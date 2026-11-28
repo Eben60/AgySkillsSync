@@ -1,0 +1,5 @@
+{
+  "name": "personal-win11",
+  "displayName": "Personal Windows 11",
+  "description": "Windows 11-specific rules (safe file deletion to Recycle Bin) and customizations."
+}

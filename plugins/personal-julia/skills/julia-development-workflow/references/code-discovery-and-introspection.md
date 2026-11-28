@@ -6,7 +6,7 @@ Agents frequently need to discover symbols, inspect method implementations, or v
 
 When discovering and inspecting code, agents must avoid two failure modes:
 1. **Guessing Entity Names**: Never guess function, struct, or macro names. Guessing causes hallucinations, broken code, and wasted turns. When an exact symbol name is unknown, discover it through module exports or semantic search.
-2. **Reading Stale Package Slugs or Bloating Context**: Because `~/.julia/packages/<Package>/` often holds multiple historical version subdirectories side-by-side, never browse or glob `~/.julia/packages/` blindly. Always resolve the active package path from the live Julia session first, and prefer targeted introspection over reading thousand-line files when only a single method or signature is needed.
+2. **Reading Stale Package Slugs or Bloating Context**: Because `<julia_depot>/packages/<Package>/` often holds multiple historical version subdirectories side-by-side, never browse or glob `<julia_depot>/packages/` blindly. Always resolve the active package path from the live Julia session first, and prefer targeted introspection over reading thousand-line files when only a single method or signature is needed.
 
 ---
 
@@ -110,9 +110,9 @@ For targeted checks on local code or external packages, use Julia's runtime refl
      Do **not** call `@less` or `@edit` via Kaimon's `ex`; they invoke terminal pagers or external editor hooks that block non-interactive evaluation. Use `@code_string`, `view_file`, or `navigate_to_file` instead.
 
 7. **Broader Upstream Source Reading (`view_file` with Active Slug Resolution):**
-   Read access is enabled for `~/.julia/packages/` and `~/.julia/juliaup/` (`Base` and stdlibs), so `view_file` (`read_file`) and `navigate_to_file` work directly without adding packages to the VS Code workspace.
+   Read access is enabled for `<julia_depot>/packages/` and `<julia_depot>/juliaup/` (`Base` and stdlibs), so `view_file` (`read_file`) and `navigate_to_file` work directly without adding packages to the VS Code workspace.
    > **Critical Rule — Always Resolve the Active Slug First:**
-   > `~/.julia/packages/<Package>/` often contains multiple version slugs side-by-side on disk. **Never guess or manually browse `~/.julia/packages/` for a slug.** Always resolve the active file or directory path from the live Julia session first, and then pass that exact path to `view_file`:
+   > `<julia_depot>/packages/<Package>/` often contains multiple version slugs side-by-side on disk. **Never guess or manually browse `<julia_depot>/packages/` for a slug.** Always resolve the active file or directory path from the live Julia session first, and then pass that exact path to `view_file`:
    - **Main module entry file (`.../src/Package.jl`):** `pathof(Package)` (often lists all `include(...)` files and exports, making it the fastest way to map out a package's structure).
    - **Package root or relative subfiles:** `pkgdir(Package)` or `pkgdir(Package, "src", "subfile.jl")`.
    - **Specific method file & line:** `functionloc(@which f(x, y))` or `search_methods`.

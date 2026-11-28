@@ -1,0 +1,3 @@
+# Windows 11 Filesystem Safety
+
+- **Safe File Deletion**: **Never** permanently delete files with `Remove-Item`, `rm`, `del`, `rd`, `rmdir`, or `Erase`. Instead, move files and directories to the Recycle Bin using PowerShell's built-in `Microsoft.VisualBasic.FileIO.FileSystem` API (`DeleteFile` / `DeleteDirectory` with `'OnlyErrorDialogs', 'SendToRecycleBin'`), or an installed Recycle Bin CLI if available. If sending to the Recycle Bin fails (e.g., due to sandbox restrictions), request approval to run outside the sandbox (`BypassSandbox: true`), or stop and report to the user — **never** fall back to permanent deletion.

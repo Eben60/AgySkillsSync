@@ -15,22 +15,22 @@ Requirements:
 
 Usage:
     # Print Markdown of active Gemini tab to stdout
-    python3 ~/.gemini/config/skills/chrome-scraping/scripts/scrape_gemini_chat.py
+    python3 <skill_dir>/scripts/scrape_gemini_chat.py
 
     # Save to a Markdown file
-    python3 ~/.gemini/config/skills/chrome-scraping/scripts/scrape_gemini_chat.py -o /path/to/chat.md
+    python3 <skill_dir>/scripts/scrape_gemini_chat.py -o /path/to/chat.md
 
     # Specify a custom title
-    python3 ~/.gemini/config/skills/chrome-scraping/scripts/scrape_gemini_chat.py -o /path/to/chat.md --title "WaterLily CFD Simulation"
+    python3 <skill_dir>/scripts/scrape_gemini_chat.py -o /path/to/chat.md --title "WaterLily CFD Simulation"
 
     # Do not scroll the page (only turns currently loaded in the page are captured)
-    python3 ~/.gemini/config/skills/chrome-scraping/scripts/scrape_gemini_chat.py --no-scroll
+    python3 <skill_dir>/scripts/scrape_gemini_chat.py --no-scroll
 
     # Wait longer after each scroll step on slow connections
-    python3 ~/.gemini/config/skills/chrome-scraping/scripts/scrape_gemini_chat.py --settle 1.5
+    python3 <skill_dir>/scripts/scrape_gemini_chat.py --settle 1.5
 
     # Scrape even if the active tab does not look like a Gemini page
-    python3 ~/.gemini/config/skills/chrome-scraping/scripts/scrape_gemini_chat.py --force
+    python3 <skill_dir>/scripts/scrape_gemini_chat.py --force
 """
 
 import argparse

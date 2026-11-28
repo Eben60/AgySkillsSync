@@ -31,16 +31,18 @@ Leave the source `.md` file untouched during standard conversions. Only edit the
 
 ## Standard Conversion Workflow
 
+Resolve `<skill_dir>` to the directory containing this `SKILL.md` (use `python3` on macOS/Linux or `python` on Windows).
+
 1. **Run [md_to_docx.py](./scripts/md_to_docx.py)**:
    ```bash
    # Auto-detect layout (A4 Portrait vs. A4 Landscape) and write <stem>.docx alongside source
-   python3 ~/.gemini/config/skills/markdown-to-docx/scripts/md_to_docx.py path/to/report.md
+   python3 <skill_dir>/scripts/md_to_docx.py path/to/report.md
 
    # Force layout or set explicit output path
-   python3 ~/.gemini/config/skills/markdown-to-docx/scripts/md_to_docx.py path/to/report.md --layout landscape -o path/to/out.docx
+   python3 <skill_dir>/scripts/md_to_docx.py path/to/report.md --layout landscape -o path/to/out.docx
 
    # Use a project-specific reference template
-   python3 ~/.gemini/config/skills/markdown-to-docx/scripts/md_to_docx.py path/to/report.md --reference-doc path/to/template.docx
+   python3 <skill_dir>/scripts/md_to_docx.py path/to/report.md --reference-doc path/to/template.docx
    ```
 
    `md_to_docx.py` performs four steps automatically:
@@ -57,17 +59,17 @@ Leave the source `.md` file untouched during standard conversions. Only edit the
 
 ## Optional Visual Verification (LibreOffice + Ghostscript)
 
-Skip visual rendering for routine conversions that pass the XML audit cleanly. Run [render_preview.sh](./scripts/render_preview.sh) when:
+Skip visual rendering for routine conversions that pass the XML audit cleanly. Run [render_preview.py](./scripts/render_preview.py) when:
 - The document uses mixed portrait/landscape sections or custom OpenXML breaks.
 - The XML audit flags image overflow, TeX warnings, or very dense tables.
 - The user asks for visual verification.
 
 ```bash
 # Render DOCX pages to PNGs in the conversation scratch directory (or ./tmp/)
-zsh ~/.gemini/config/skills/markdown-to-docx/scripts/render_preview.sh path/to/report.docx <scratch_dir>/docx_preview
+python3 <skill_dir>/scripts/render_preview.py path/to/report.docx <scratch_dir>/docx_preview
 ```
 
-- Uses `/Applications/LibreOffice.app/Contents/MacOS/soffice --headless --convert-to pdf` (with an isolated temporary user profile inside the preview directory) and `/opt/homebrew/bin/gs` to write `page-01.png`, `page-02.png`, etc.
+- Automatically locates LibreOffice (`soffice` / `libreoffice` / `soffice.exe`, with an isolated temporary user profile inside the preview directory) and Ghostscript (`gs` / `gswin64c`) across macOS, Linux, and Windows to write `page-01.png`, `page-02.png`, etc.
 - Always write previews to the conversation scratch directory (or `./tmp/`), never into the user's document folder.
 - Inspect rendered PNGs with `read_file` to verify pagination, table wrapping, and equation rendering.
 - Runs inside the standard sandbox (`BypassSandbox: false`) with no elevation required.
@@ -88,7 +90,7 @@ Read [advanced-layout.md](./references/advanced-layout.md) when you need:
 ## Files & Resources
 
 - [md_to_docx.py](./scripts/md_to_docx.py) — Conversion wrapper with wide-element detection and OpenXML audit.
-- [render_preview.sh](./scripts/render_preview.sh) — LibreOffice + Ghostscript page-to-PNG preview helper.
+- [render_preview.py](./scripts/render_preview.py) — Cross-platform LibreOffice + Ghostscript page-to-PNG preview helper.
 - [build_templates.py](./scripts/build_templates.py) — Generator for the bundled A4 Portrait and A4 Landscape `.docx` templates.
 - [portrait-a4.docx](./resources/portrait-a4.docx) — A4 Portrait reference template (`11906 × 16838` twips, 20 mm margins, 10 pt Consolas code font).
 - [landscape-a4.docx](./resources/landscape-a4.docx) — A4 Landscape reference template (`16838 × 11906` twips, 25.4 mm / 1-inch margins, 10 pt Consolas code font).

@@ -6,10 +6,12 @@ Personal Antigravity plugins—global rules (`AGENTS.md`) and skills—synced ac
 
 ```text
 plugins/
-├── personal-core/    # Global rules (AGENTS.md) and writing-clearly-and-concisely
+├── personal-core/    # Shared global rules (AGENTS.md) and writing-clearly-and-concisely
 ├── personal-julia/   # julia-coding-conventions, julia-development-workflow, julia-testing-guidelines
 ├── personal-docs/    # markdown-to-docx (requires Pandoc; optional LibreOffice + Ghostscript)
-└── personal-macos/   # macOS-only customizations (chrome-scraping)
+├── personal-macos/   # macOS safe-deletion rule and chrome-scraping
+├── personal-win11/   # Windows 11 safe-deletion rule (Recycle Bin)
+└── personal-linux/   # Linux / WSL safe-deletion rule (gio trash / trash-put)
 ```
 
 ## Setup on a Machine
@@ -21,7 +23,8 @@ plugins/
 3. Replace `/absolute/path/to/SkillsSync/plugins` with the absolute path to your local clone's `plugins/` folder (on Windows, use forward slashes such as `C:/Users/<username>/SkillsSync/plugins`).
 4. Set `include_only` to the plugins appropriate for that machine:
    - **macOS**: `["personal-core", "personal-julia", "personal-docs", "personal-macos"]`
-   - **Windows 11 / Linux / WSL**: `["personal-core", "personal-julia"]` (add `"personal-docs"` once Pandoc is installed)
+   - **Windows 11**: `["personal-core", "personal-julia", "personal-win11"]` (add `"personal-docs"` once Pandoc is installed)
+   - **Linux / WSL**: `["personal-core", "personal-julia", "personal-linux"]` (add `"personal-docs"` once Pandoc is installed)
 5. Run **Developer: Reload Window** (or restart Antigravity) so the new `plugins.json` takes effect.
 
 > **Note:** Remove or back up any duplicate loose copies in `~/.gemini/config/AGENTS.md` and `~/.gemini/config/skills/` once your plugins load, so rules are not injected twice and loose skills do not shadow the plugin copies.

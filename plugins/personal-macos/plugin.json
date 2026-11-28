@@ -1,5 +1,5 @@
 {
   "name": "personal-macos",
   "displayName": "Personal macOS",
-  "description": "macOS-specific customizations, including active Chrome tab scraping via Apple Events."
+  "description": "macOS-specific rules (safe file deletion via trash) and active Chrome tab scraping via Apple Events."
 }
