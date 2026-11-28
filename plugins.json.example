@@ -1,0 +1,13 @@
+{
+  "entries": [
+    {
+      "path": "/absolute/path/to/SkillsSync/plugins",
+      "include_only": [
+        "personal-core",
+        "personal-julia",
+        "personal-docs",
+        "personal-macos"
+      ]
+    }
+  ]
+}

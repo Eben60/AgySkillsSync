@@ -1,0 +1,5 @@
+{
+  "name": "personal-macos",
+  "displayName": "Personal macOS",
+  "description": "macOS-specific customizations, including active Chrome tab scraping via Apple Events."
+}

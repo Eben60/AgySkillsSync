@@ -1,0 +1,11 @@
+# OS files
+.DS_Store
+Thumbs.db
+
+# Local scratch & temporary output
+tmp/
+
+# Python artifacts
+__pycache__/
+*.py[cod]
+.venv/

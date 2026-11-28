@@ -1,0 +1,5 @@
+{
+  "name": "personal-docs",
+  "displayName": "Personal Docs",
+  "description": "Markdown-to-DOCX conversion via Pandoc with A4 layout templates and optional LibreOffice previews."
+}
