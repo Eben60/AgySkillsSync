@@ -35,3 +35,11 @@ plugins/
 - **Edit safely on a feature branch**:
   - **Live testing**: `git checkout -b feat/<name>`, edit, test in Antigravity, then merge into `main`. Switch back to `main` to roll back immediately.
   - **Isolated editing**: Keep this clone on `main` and use `git worktree add ../SkillsSync-dev -b feat/<name>` for larger refactors.
+
+## License & Attribution
+
+Original plugins, rules, and scripts in this repository are licensed under the [MIT License](LICENSE), except for third-party content inside `plugins/personal-core/skills/writing-clearly-and-concisely/`:
+
+- **Skill wrapper (`SKILL.md`, `README.md`)**: Adapted from [joshuadavidthomas/agent-skills](https://github.com/joshuadavidthomas/agent-skills) (MIT License) and [obra/the-elements-of-style](https://github.com/obra/the-elements-of-style).
+- **`elements-of-style/*.md`**: *The Elements of Style* by William Strunk Jr. (1918), Public Domain.
+- **`signs-of-ai-writing.md`**: Adapted from [Wikipedia: Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing), licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
