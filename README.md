@@ -9,6 +9,7 @@ plugins/
 ├── personal-core/    # Shared global rules (AGENTS.md) and writing-clearly-and-concisely
 ├── personal-julia/   # julia-coding-conventions, julia-development-workflow, julia-testing-guidelines
 ├── personal-docs/    # markdown-to-docx (requires Pandoc; optional LibreOffice + Ghostscript)
+├── personal-cad/     # CAD & 3D-printing workflows (fusion-3mf-source for macOS and Windows 11)
 ├── personal-macos/   # macOS safe-deletion rule and chrome-scraping
 ├── personal-win11/   # Windows 11 safe-deletion rule (Recycle Bin)
 └── personal-linux/   # Linux / WSL safe-deletion rule (gio trash / trash-put)
@@ -22,8 +23,8 @@ plugins/
    - **Windows 11**: `C:\Users\<username>\.gemini\config\plugins.json`
 3. Replace `/absolute/path/to/SkillsSync/plugins` with the absolute path to your local clone's `plugins/` folder (on Windows, use forward slashes such as `C:/Users/<username>/SkillsSync/plugins`).
 4. Set `include_only` to the plugins appropriate for that machine:
-   - **macOS**: `["personal-core", "personal-julia", "personal-docs", "personal-macos"]`
-   - **Windows 11**: `["personal-core", "personal-julia", "personal-win11"]` (add `"personal-docs"` once Pandoc is installed)
+   - **macOS**: `["personal-core", "personal-julia", "personal-docs", "personal-cad", "personal-macos"]`
+   - **Windows 11**: `["personal-core", "personal-julia", "personal-cad", "personal-win11"]` (add `"personal-docs"` once Pandoc is installed)
    - **Linux / WSL**: `["personal-core", "personal-julia", "personal-linux"]` (add `"personal-docs"` once Pandoc is installed)
 5. Run **Developer: Reload Window** (or restart Antigravity) so the new `plugins.json` takes effect.
 

@@ -6,6 +6,7 @@
         "personal-core",
         "personal-julia",
         "personal-docs",
+        "personal-cad",
         "personal-macos"
       ]
     }
