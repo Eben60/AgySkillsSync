@@ -22,8 +22,7 @@
 
 - **On each conversation start,**
    - IF the first prompt contains the instruction "asoop", "ijq", or "isjq" (exact word match), follow that instruction accordingly.
-   - ELSE IF it contains the instruction "pwi" (exact word match), just let the conversation topic be set, and then **pwi**: *do not interpret* the prompt as a request for any other action, *do not waste** time and tokens for preemptive research.
-   - ELSE, before addressing the prompt, list the available user-provided skills, ask which skill is relevant, and then **immediately pwi**. IF user then just selects the skills, read the skills and **pwi** again: The specific tasks and scopes will be provided in the next prompts.
+   - ELSE treat the prompt as setting the conversation topic. If it explicitly references Skills, Conversations, or specific documents, read those first (and nothing else), then **pwi**. Do not interpret the prompt as a request for any other action, and do not waste time and tokens on preemptive research.
 
 - **Always seek clarification first** if a user's request is ambiguous.
 
